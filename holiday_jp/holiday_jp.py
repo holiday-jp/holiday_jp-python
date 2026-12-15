@@ -151,6 +151,31 @@ class HolidayJp(object):
     return result
 
   @classmethod
+  def which_are_holiday(cls, dates):
+    """Return a list of HolidayJp objects for the dates that are holidays.
+
+      dates: list of dates, each one being a string with the format
+        yyyy-mm-dd (default, overwrite DATE_FORMAT for other format)
+        or a date / datetime object
+    """
+    result = []
+    for date in dates:
+      holiday = cls(date)
+      if holiday.is_holiday:
+        result.append(holiday)
+    return result
+
+  @classmethod
+  def is_there_holiday(cls, dates):
+    """Return True if at least one date in the list is a holiday.
+
+      dates: list of dates, each one being a string with the format
+        yyyy-mm-dd (default, overwrite DATE_FORMAT for other format)
+        or a date / datetime object
+    """
+    return len(cls.which_are_holiday(dates)) > 0
+
+  @classmethod
   def year_holidays(cls, year) -> list:
     """Returns a list of HolidayJp objects for the given year.
 
