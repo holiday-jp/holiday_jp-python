@@ -87,7 +87,6 @@ holidays_may_2024 = HolidayJp.month_holidays(year=2024, month=5)
 - `week` / `week_en`: 曜日（日本語 / 英語）
 - `name` / `name_en`: 祝日の名前（日本語 / 英語）
 - `is_holiday`: 祝日かどうか
-- `is_substitute_holiday`: 振替休日かどうか
 - `is_business_day`: 営業日（月〜金）かどうか
 
 ### カスタマイズ

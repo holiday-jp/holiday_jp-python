@@ -88,7 +88,6 @@ A `HolidayJp` instance exposes the following attributes:
 - `week` / `week_en`: the weekday in Japanese / English (empty if not a holiday)
 - `name` / `name_en`: the holiday name in Japanese / English (empty if not a holiday)
 - `is_holiday`: True if the day is a national holiday
-- `is_substitute_holiday`: True if the day is a substitute holiday (振替休日)
 - `is_business_day`: True if the day is from Monday to Friday
 
 ### Customization
