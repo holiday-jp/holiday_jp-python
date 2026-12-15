@@ -120,3 +120,22 @@ class HolidayJpTest(TestCase):
     gw_holiday = HolidayJp.month_holidays(2020, 5)
     # only 4 days for golden week need to take day off!
     self.assertEqual(len(gw_holiday), 4)
+
+  def test_check_substitute_true(self):
+    """Check that a substitute holiday is detected.
+
+    2023-01-02 is 元日 振替休日 as the new year day (2023-01-01) fell on a Sunday.
+    """
+    holiday = HolidayJp('2023-01-02')
+    self.assertTrue(holiday.is_substitute_holiday)
+    self.assertTrue(holiday._check_substitute())
+
+  def test_check_substitute_false(self):
+    """Check that a normal holiday is not a substitute holiday."""
+    holiday = HolidayJp('2023-01-01')
+    self.assertTrue(holiday.is_holiday)
+    self.assertFalse(holiday.is_substitute_holiday)
+    self.assertFalse(holiday._check_substitute())
+
+    random_date = datetime.date(2023, 2, 15)
+    self.assertFalse(HolidayJp(random_date)._check_substitute())
