@@ -11,6 +11,11 @@ class HolidayJpTest(TestCase):
     """Check that the class init correctly."""
     HolidayJp('1990-01-01') # support string
     HolidayJp(datetime.date(year=1990, month=1, day=1)) # date
+    HolidayJp(datetime.datetime(1990, 1, 1, 10, 30)) # datetime
+    # datetime is normalized to a date object
+    from_datetime = HolidayJp(datetime.datetime(2018, 10, 18, 23, 59))
+    self.assertEqual(datetime.date(year=2018, month=10, day=18), from_datetime.date_obj)
+    self.assertEqual(from_datetime.is_business_day, True)
     with self.assertRaises(ValueError):
       HolidayJp('Banana') # but not banana
 

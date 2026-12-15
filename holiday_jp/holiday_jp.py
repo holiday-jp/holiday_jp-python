@@ -27,8 +27,9 @@ class HolidayJp(object):
     """Initialize a HolidayJp instance.
 
     Parameters:
-      date (str or datetime.date): The date to initialize the instance for.
+      date (str, datetime.date or datetime.datetime): The date to initialize the instance for.
         If a string, must be in the format defined in the DATE_FORMAT constant (default 'YYYY-MM-DD').
+        datetime.datetime objects are normalized to datetime.date.
 
     Sets the following instance attributes based on the given date:
       - date_obj: The parsed date object.
@@ -75,8 +76,9 @@ class HolidayJp(object):
     """Format a date string or date object to a date object.
 
     Parameters:
-      date (str or datetime.date): The date to format.
+      date (str, datetime.date or datetime.datetime): The date to format.
         If a string, must match the DATE_FORMAT class constant.
+        datetime.datetime objects are normalized to datetime.date.
 
     Returns:
       datetime.date: The formatted date object.
@@ -97,6 +99,9 @@ class HolidayJp(object):
         date_obj = datetime.datetime.strptime(date, cls.DATE_FORMAT).date()
       except ValueError:
         raise
+    elif isinstance(date, datetime.datetime):
+      # normalize datetime to date so date_obj is always a datetime.date
+      date_obj = date.date()
     else:
       date_obj = date
 
@@ -106,15 +111,15 @@ class HolidayJp(object):
   def between(cls, start, last) -> list:
     """Returns a list of HolidayJp objects between the given start and end dates.
 
-    The start and end dates can be strings in the format 'yyyy-mm-dd' or
-    datetime.date objects.
+    The start and end dates can be strings in the format 'yyyy-mm-dd',
+    datetime.date or datetime.datetime objects.
 
     Iterates day-by-day from start to end date and creates a HolidayJp object
     for each date that exists in the holiday dataset.
 
     Parameters:
-      start: The start date, either as string or datetime.date
-      last: The end date, either as string or datetime.date
+      start: The start date, either as string, datetime.date or datetime.datetime
+      last: The end date, either as string, datetime.date or datetime.datetime
 
     Returns:
       list: A list of HolidayJp objects between the start and end dates inclusive.

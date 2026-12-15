@@ -58,6 +58,12 @@ if HolidayJp(datetime.date.today()).is_holiday:
 else:
   print('True')
 
+# or datetime object (normalized to a date)
+if HolidayJp(datetime.datetime.now()).is_holiday:
+  print('False')
+else:
+  print('True')
+
 # Between return holidays between 2 dates in text
 holidays = HolidayJp.between('2009-01-01', '2009-01-31')
 new_year_day = holidays[0]
@@ -79,6 +85,21 @@ holidays_2024 = HolidayJp.year_holidays(2024)
 # list of holidays for a given month
 holidays_may_2024 = HolidayJp.month_holidays(2024, 5)
 ```
+
+### Check holidays in a given list of dates
+
+```python
+from holiday_jp import HolidayJp
+
+# is at least one of these dates a holiday?
+HolidayJp.is_there_holiday(['2020-01-01', '2020-10-22'])  # True
+
+# only the dates that are holidays, as HolidayJp objects
+holidays = HolidayJp.which_are_holiday(['2020-01-01', '2020-10-22'])
+# [HolidayJp<2020-01-01>]
+```
+
+Both methods accept strings, `datetime.date` and `datetime.datetime` objects.
 
 ### Holiday attributes
 
