@@ -11,6 +11,11 @@ class HolidayJpTest(TestCase):
     """Check that the class init correctly."""
     HolidayJp('1990-01-01') # support string
     HolidayJp(datetime.date(year=1990, month=1, day=1)) # date
+    HolidayJp(datetime.datetime(1990, 1, 1, 10, 30)) # datetime
+    # datetime is normalized to a date object
+    from_datetime = HolidayJp(datetime.datetime(2018, 10, 18, 23, 59))
+    self.assertEqual(datetime.date(year=2018, month=10, day=18), from_datetime.date_obj)
+    self.assertEqual(from_datetime.is_business_day, True)
     with self.assertRaises(ValueError):
       HolidayJp('Banana') # but not banana
 
@@ -120,3 +125,22 @@ class HolidayJpTest(TestCase):
     gw_holiday = HolidayJp.month_holidays(2020, 5)
     # only 4 days for golden week need to take day off!
     self.assertEqual(len(gw_holiday), 4)
+
+  def test_check_substitute_true(self):
+    """Check that a substitute holiday is detected.
+
+    2023-01-02 is 元日 振替休日 as the new year day (2023-01-01) fell on a Sunday.
+    """
+    holiday = HolidayJp('2023-01-02')
+    self.assertTrue(holiday.is_substitute_holiday)
+    self.assertTrue(holiday._check_substitute())
+
+  def test_check_substitute_false(self):
+    """Check that a normal holiday is not a substitute holiday."""
+    holiday = HolidayJp('2023-01-01')
+    self.assertTrue(holiday.is_holiday)
+    self.assertFalse(holiday.is_substitute_holiday)
+    self.assertFalse(holiday._check_substitute())
+
+    random_date = datetime.date(2023, 2, 15)
+    self.assertFalse(HolidayJp(random_date)._check_substitute())

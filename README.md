@@ -57,6 +57,12 @@ if HolidayJp(datetime.date.today()).is_holiday:
 else:
   print('True')
 
+# datetime オブジェクトの場合（date に正規化されます）
+if HolidayJp(datetime.datetime.now()).is_holiday:
+  print('False')
+else:
+  print('True')
+
 # between は 2 つの日付の間にある祝日をリストで返します
 holidays = HolidayJp.between('2009-01-01', '2009-01-31')
 new_year_day = holidays[0]
@@ -78,6 +84,21 @@ holidays_2024 = HolidayJp.year_holidays(year=2024)
 # 特定の月の祝日一覧を取得
 holidays_may_2024 = HolidayJp.month_holidays(year=2024, month=5)
 ```
+
+### 日付のリストに祝日が含まれるか確認する
+
+```python
+from holiday_jp import HolidayJp
+
+# リストの中のどれかが祝日なら True
+HolidayJp.is_there_holiday(['2020-01-01', '2020-10-22'])  # True
+
+# 祝日のみHolidayJpオブジェクトのリストとして返す
+holidays = HolidayJp.which_are_holiday(['2020-01-01', '2020-10-22'])
+# [HolidayJp<2020-01-01>]
+```
+
+どちらも文字列・`datetime.date`・`datetime.datetime` オブジェクトを受け付けます。
 
 ### 祝日の属性
 
