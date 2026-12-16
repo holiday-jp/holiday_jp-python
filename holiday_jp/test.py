@@ -144,3 +144,31 @@ class HolidayJpTest(TestCase):
 
     random_date = datetime.date(2023, 2, 15)
     self.assertFalse(HolidayJp(random_date)._check_substitute())
+
+  def test_which_are_holiday(self):
+    """Check that which_are_holiday only returns the holiday dates."""
+    # mix of string, date and datetime objects
+    holidays = HolidayJp.which_are_holiday([
+      '2020-01-01',
+      '2020-10-22',
+      datetime.date(year=2020, month=1, day=2),
+      datetime.datetime(2020, 5, 4),  # Children's Day, a holiday
+    ])
+    # 2020-01-02 and 2020-05-04 are holidays, the others are not
+    self.assertEqual(len(holidays), 2)
+    self.assertEqual(datetime.date(year=2020, month=1, day=1), holidays[0].date_obj)
+    self.assertEqual('元日', holidays[0].name)
+    self.assertEqual(datetime.date(year=2020, month=5, day=4), holidays[1].date_obj)
+    # each returned object is a holiday
+    for holiday in holidays:
+      self.assertEqual(holiday.is_holiday, True)
+
+    # no holiday in the list
+    no_holiday = HolidayJp.which_are_holiday(['2018-10-18', '2018-10-22'])
+    self.assertEqual(len(no_holiday), 0)
+
+  def test_is_there_holiday(self):
+    """Check that is_there_holiday returns a boolean."""
+    self.assertEqual(HolidayJp.is_there_holiday(['2020-01-01', '2020-10-22']), True)
+    self.assertEqual(HolidayJp.is_there_holiday(['2018-10-18', datetime.date(year=2018, month=10, day=22)]), False)
+    self.assertEqual(HolidayJp.is_there_holiday([]), False)
