@@ -9,12 +9,33 @@ jobs:
       fail-fast: false
       matrix:
         # keep in sync with the classifiers in setup.py
-        python-version: ["3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+        # old versions run in docker since setup-python no longer
+        # provides them on the current ubuntu runners
+        python-version: ["3.6", "3.7", "3.8", "3.9"]
+        use-docker: [true]
+        include:
+          - python-version: "3.10"
+            use-docker: false
+          - python-version: "3.11"
+            use-docker: false
+          - python-version: "3.12"
+            use-docker: false
+          - python-version: "3.13"
+            use-docker: false
+          - python-version: "3.14"
+            use-docker: false
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python ${{ matrix.python-version }}
+        if: ${{ !matrix.use-docker }}
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
       - name: Run unit tests
+        if: ${{ !matrix.use-docker }}
         run: python -m unittest holiday_jp.test -v
+      - name: Run unit tests (docker)
+        if: ${{ matrix.use-docker }}
+        run: |
+          docker run --rm -v "$PWD":/src -w /src python:${{ matrix.python-version }} \
+            python -m unittest holiday_jp.test -v
